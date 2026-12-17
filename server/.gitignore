@@ -1,0 +1,4 @@
+# Локальные секреты для `wrangler dev`. Не коммитить.
+.dev.vars
+node_modules/
+.wrangler/

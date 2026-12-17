@@ -1,0 +1,14 @@
+name = "syeli-orders"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+# Секреты задаются НЕ здесь, а через:
+#   npx wrangler secret put TELEGRAM_BOT_TOKEN
+#   npx wrangler secret put TELEGRAM_CHAT_ID
+# (или в панели Cloudflare: Settings → Variables and Secrets).
+#
+# Необязательное ограничение источников (CORS). Если раскомментировать,
+# сайт с другого адреса получит 403 при запросе:
+# [vars]
+# ALLOWED_ORIGIN = "https://syeli-sumeli.ru,https://www.syeli-sumeli.ru"
