@@ -6,8 +6,19 @@
   <title>Съели сумели — семейный ресторан в Оренбурге | Хинкали, хачапури, живая музыка</title>
   <meta name="description" content="Семейный ресторан «Съели сумели» на 8 Марта, 40к7 в Оренбурге: хинкали с бульоном, хачапури, завтраки, живая музыка. Доставка через Яндекс.Еду и самовывоз. Ежедневно с 11:00 до 00:00.">
   <meta name="theme-color" content="#5B1820">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="only light">
   <meta name="format-detection" content="telephone=no">
+  <script>
+    (function () {
+      var theme = 'light';
+      try { theme = localStorage.getItem('syeli-theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}
+      document.documentElement.dataset.theme = theme;
+      var scheme = document.querySelector('meta[name="color-scheme"]');
+      if (scheme) scheme.content = theme === 'dark' ? 'dark' : 'only light';
+      var tc = document.querySelector('meta[name="theme-color"]');
+      if (tc) tc.content = theme === 'dark' ? '#17100F' : '#5B1820';
+    })();
+  </script>
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
@@ -61,6 +72,7 @@
   <script src="js/config.js" defer></script>
   <script src="js/menu-data.js" defer></script>
   <script src="js/app.js" defer></script>
+  <script src="js/theme.js" defer></script>
 </head>
 <body id="top">
   <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -104,6 +116,8 @@
     <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
     <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
     <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
@@ -231,6 +245,10 @@
           <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg>
           <span>+7 (3532) 45-10-20</span>
         </a>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Тёмная тема" title="Включить тёмную тему">
+          <svg class="icon theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg>
+          <svg class="icon theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true" focusable="false"><use href="#i-sun"></use></svg>
+        </button>
         <button class="cart-button" type="button" data-open-cart aria-label="Корзина, 0 товаров">
           <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cart"></use></svg>
           <span class="cart-button__label">Корзина</span>
