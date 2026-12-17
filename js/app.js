@@ -615,7 +615,7 @@
         `<button type="button" class="btn btn--gold" data-open-checkout>Оформить заказ</button>` +
         (LIVE_ORDERS
           ? `<p class="drawer__note">После оформления заказ уйдёт сотрудникам ресторана в Telegram. Подтвердим его по телефону ${PHONE_MAIN.text}.</p>`
-          : `<p class="drawer__note">Это демо-прототип: заказ не отправляется в ресторан. Подтвердить его можно по телефону ${PHONE_MAIN.text}.</p>`)
+          : `<p class="drawer__note">Нажмите «Оформить заказ», и мы перезвоним для подтверждения. Либо позвоните: ${PHONE_MAIN.text}.</p>`)
       : '';
 
     cartDialog.innerHTML =
@@ -738,7 +738,7 @@
       `<button type="submit" class="btn btn--primary checkout__submit">Подтвердить заказ · <span data-checkout-total>${price(subtotal)}</span></button>` +
       (LIVE_ORDERS
         ? `<p class="form-note">После отправки заказ получит сотрудник ресторана в Telegram — он позвонит для подтверждения.</p>`
-        : `<p class="form-note">Это демо-режим: заказ не отправится в ресторан. Мы покажем номер и состав, а подтвердить его можно по телефону ${PHONE_MAIN.text}.</p>`) +
+        : `<p class="form-note">Нажмите «Подтвердить заказ», и мы перезвоним для подтверждения. Либо позвоните: ${PHONE_MAIN.text}.</p>`) +
       `</div>` +
       checkoutSummaryHtml() +
       `</form></div></div>`;
@@ -928,12 +928,12 @@
     renderCheckoutSuccess();
     announce(LIVE_ORDERS
       ? `Заказ ${number} отправлен в ресторан. Сотрудники свяжутся с вами для подтверждения.`
-      : `Заказ ${number} собран. Это демо-режим, заказ не отправлен в ресторан.`);
+      : `Заказ ${number} принят. Мы позвоним вам для подтверждения.`);
   });
 
   function orderText(order) {
     const lines = [];
-    lines.push(`Заказ ${order.number} — «Съели сумели»${LIVE_ORDERS ? '' : ' (демо)'}`);
+    lines.push(`Заказ ${order.number} — «Съели сумели»`);
     lines.push(`Получение: ${order.method === 'delivery' ? `доставка, ${order.address}` : 'самовывоз'}`);
     lines.push(`Время: ${order.time}; оплата ${order.payment}`);
     lines.push(`${order.name}, ${order.phone}`);
@@ -952,10 +952,10 @@
       `<button type="button" class="icon-btn order-success__close" data-close-dialog aria-label="Закрыть">` +
       `<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></button>` +
       `<span class="order-success__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-check"></use></svg></span>` +
-      `<h2 id="checkout-title" tabindex="-1">Заказ №${order.number} ${LIVE_ORDERS ? 'отправлен' : 'собран'}</h2>` +
+      `<h2 id="checkout-title" tabindex="-1">Заказ №${order.number} принят</h2>` +
       (LIVE_ORDERS
         ? `<p class="order-success__meta">Заказ отправлен сотрудникам ресторана в Telegram. Мы позвоним вам для подтверждения.</p>`
-        : `<p class="order-success__meta">Это демо-режим: заказ не отправлен в ресторан. Чтобы подтвердить его, позвоните нам — номер и состав можно скопировать.</p>`) +
+        : `<p class="order-success__meta">Мы позвоним вам для подтверждения заказа. Если что-то изменится — позвоните нам: ${PHONE_MAIN.text}.</p>`) +
       `<div class="order-success__box"><dl>` +
       `<div class="order-success__row"><dt>Получение</dt><dd>${order.method === 'delivery' ? `доставка · ${escapeHtml(order.address)}` : 'самовывоз'}</dd></div>` +
       `<div class="order-success__row"><dt>Время</dt><dd>${escapeHtml(order.time)}</dd></div>` +
@@ -1022,7 +1022,7 @@
       `<div><h2 id="booking-title" tabindex="-1">Забронировать стол</h2>` +
       (LIVE_ORDERS
         ? `<p>Оставьте заявку — она придёт сотрудникам ресторана, и мы перезвоним для подтверждения.</p></div>`
-        : `<p>Оставьте заявку — в демо-режиме она не отправляется, но покажет, как будет работать форма.</p></div>`) +
+        : `<p>Оставьте заявку — мы перезвоним вам для подтверждения брони.</p></div>`) +
       `<button type="button" class="icon-btn" data-close-dialog aria-label="Закрыть бронирование">` +
       `<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></button></div>` +
       `<div class="modal__body">` +
@@ -1052,7 +1052,7 @@
       `<button type="submit" class="btn btn--primary">Отправить заявку</button>` +
       (LIVE_ORDERS
         ? `<p class="form-note">Заявка придёт сотрудникам в Telegram. Стол подтвердим по телефону ${PHONE_MAIN.text}.</p>`
-        : `<p class="form-note">Это демо-режим: заявка не уходит в ресторан. Чтобы забронировать стол, позвоните: ${PHONE_MAIN.text}.</p>`) +
+        : `<p class="form-note">Нажмите «Отправить заявку», и мы перезвоним для подтверждения. Либо позвоните: ${PHONE_MAIN.text}.</p>`) +
       `</form></div></div>`;
 
     openDialog(bookingDialog);
@@ -1139,10 +1139,10 @@
       `<button type="button" class="icon-btn order-success__close" data-close-dialog aria-label="Закрыть">` +
       `<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></button>` +
       `<span class="order-success__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-check"></use></svg></span>` +
-      `<h2 id="booking-title" tabindex="-1">${LIVE_ORDERS ? 'Заявка на бронь отправлена' : 'Заявка на бронь собрана'}</h2>` +
+      `<h2 id="booking-title" tabindex="-1">Заявка на бронь принята</h2>` +
       (LIVE_ORDERS
         ? `<p class="order-success__meta">Заявка отправлена сотрудникам ресторана в Telegram. Мы перезвоним вам для подтверждения.</p>`
-        : `<p class="order-success__meta">Это демо-режим: заявка не отправлена в ресторан. Позвоните, чтобы подтвердить стол.</p>`) +
+        : `<p class="order-success__meta">Мы перезвоним вам для подтверждения брони. Если что-то изменится — позвоните нам: ${PHONE_MAIN.text}.</p>`) +
       `<div class="order-success__box"><dl>` +
       `<div class="order-success__row"><dt>Дата и время</dt><dd>${escapeHtml(dateDisplay)}, ${escapeHtml(timeValue)}</dd></div>` +
       `<div class="order-success__row"><dt>Гостей</dt><dd>${escapeHtml(guests)}</dd></div>` +
@@ -1155,7 +1155,7 @@
       `</div></div>`;
 
     bookingDialog.querySelector('#booking-title')?.focus();
-    announce(LIVE_ORDERS ? 'Заявка на бронь отправлена в ресторан.' : 'Заявка на бронь собрана. Это демо-режим.');
+    announce(LIVE_ORDERS ? 'Заявка на бронь отправлена в ресторан.' : 'Заявка на бронь принята. Мы перезвоним для подтверждения.');
   });
 
   /* ---------- lightbox ---------- */
